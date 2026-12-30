@@ -2,7 +2,7 @@
   "id": "steam-discord-presence",
   "name": "Steam Discord Presence",
   "version": "1.0.0",
-  "author": "Vinster",
+  "author": "Vinster Dourado",
   "description": "Show your Steam Game Idler session on Discord with custom activity details, artwork and session timers.",
   "icon": { "image": "icon.svg" },
   "background": "background.js",
