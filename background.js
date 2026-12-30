@@ -15,6 +15,26 @@ let sessionStartedAt = Date.now()
 let rotationIndex = 0
 let lastSignature = ''
 let discordConnected = false
+const discordAppNameCache = new Map()
+
+async function getDiscordApplicationName(appId) {
+  const id = String(appId || '').trim()
+  if (!/^\\d{17,20}$/.test(id)) return null
+  if (discordAppNameCache.has(id)) return discordAppNameCache.get(id)
+
+  try {
+    const response = await fetch(`https://discord.com/api/v10/applications/${id}/rpc`)
+    if (!response.ok) throw new Error(`Discord returned HTTP ${response.status}`)
+    const application = await response.json()
+    const name = cleanText(application?.name, 100)
+    discordAppNameCache.set(id, name || null)
+    return name || null
+  } catch (error) {
+    console.warn('[Discord Presence] Could not resolve application name:', error)
+    discordAppNameCache.set(id, null)
+    return null
+  }
+}
 
 function cleanText(value, max = 128) {
   return String(value ?? '').trim().slice(0, max)
@@ -163,6 +183,7 @@ sgi.ui.handle('get-presence-state', async () => {
   return {
     enabled: Boolean(settings.enabled),
     discordAppConfigured: Boolean(String(settings.discordApp || '').trim()),
+    discordAppName: await getDiscordApplicationName(settings.discordApp),
     paused,
     connected: discordConnected,
     games,
