@@ -19,7 +19,7 @@ const discordAppNameCache = new Map()
 
 async function getDiscordApplicationName(appId) {
   const id = String(appId || '').trim()
-  if (!/^\\d{17,20}$/.test(id)) return null
+  if (!/^\d{17,20}$/.test(id)) return null
   if (discordAppNameCache.has(id)) return discordAppNameCache.get(id)
 
   try {
