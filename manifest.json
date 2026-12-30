@@ -1,0 +1,100 @@
+{
+  "id": "steam-discord-presence",
+  "name": "Steam Discord Presence",
+  "version": "1.0.0",
+  "author": "Vinster",
+  "description": "Show your Steam Game Idler session on Discord with custom activity details, artwork and session timers.",
+  "icon": {
+    "image": "icon.svg"
+  },
+  "background": "background.js",
+  "pages": [
+    {
+      "id": "presence",
+      "title": "Discord Presence",
+      "file": "ui/index.html"
+    }
+  ],
+  "settings": [
+    {
+      "key": "enabled",
+      "title": "Discord Rich Presence",
+      "description": "Automatically show your current Steam idling session on Discord.",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "rotateGames",
+      "title": "Rotate through idling games",
+      "description": "When multiple games are idling, cycle the displayed game every 20 seconds.",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "showGameCount",
+      "title": "Show total idling game count",
+      "description": "Include the number of idling games in the second line.",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "activityType",
+      "title": "Activity type",
+      "type": "select",
+      "default": "playing",
+      "options": [
+        {
+          "value": "playing",
+          "label": "Playing"
+        },
+        {
+          "value": "watching",
+          "label": "Watching"
+        },
+        {
+          "value": "listening",
+          "label": "Listening"
+        },
+        {
+          "value": "competing",
+          "label": "Competing"
+        }
+      ]
+    },
+    {
+      "key": "shortText",
+      "title": "Compact status text",
+      "type": "select",
+      "default": "details",
+      "options": [
+        {
+          "value": "name",
+          "label": "Application name"
+        },
+        {
+          "value": "details",
+          "label": "Current game"
+        },
+        {
+          "value": "state",
+          "label": "Session info"
+        }
+      ]
+    },
+    {
+      "key": "customState",
+      "title": "Custom second line",
+      "description": "Optional. Leave blank to use the automatic session summary.",
+      "type": "text",
+      "default": ""
+    }
+  ],
+  "permissions": [
+    "discord-status",
+    "steam:Player"
+  ],
+  "discordAppId": "1299624642964754464",
+  "minAppVersion": "6.7.1",
+  "scope": "account",
+  "changes": "Initial public release."
+}
