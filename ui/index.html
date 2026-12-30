@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Discord Presence</title>
+  <link rel="stylesheet" href="/sgi.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sgi-page presence-page">
+    <header class="page-header">
+      <div class="heading-group">
+        <span class="plugin-icon"><i class="sgi-icon-discord"></i></span>
+        <div>
+          <div class="eyebrow">STEAM GAME IDLER · PLUGIN</div>
+          <h1 class="sgi-title">Discord Presence</h1>
+          <p class="sgi-muted header-description">Your SGI idling session, shown on your Discord profile.</p>
+        </div>
+      </div>
+      <span class="sgi-badge" id="liveBadge"><span class="status-dot"></span><span id="liveText">Checking status</span></span>
+    </header>
+
+
+    <section class="hero-grid">
+      <article class="sgi-card hero-copy">
+        <div class="eyebrow">CURRENT ACTIVITY</div>
+        <h2 id="heroTitle">Waiting for Steam</h2>
+        <p class="sgi-muted" id="heroSubtitle">Your Discord status will appear here when Steam games are idling.</p>
+        <div class="hero-actions">
+          <button class="sgi-button primary" id="refreshBtn"><i class="sgi-icon-refresh"></i> Refresh status</button>
+          <button class="sgi-button" id="clearBtn"><i class="sgi-icon-x-circle"></i> Clear presence</button>
+        </div>
+        <div class="hero-meta"><span><i class="sgi-icon-clock"></i> <span id="sessionTimer">Waiting for a session</span></span><span><i class="sgi-icon-gamepad"></i> <span id="queueSummary">0 games in queue</span></span></div>
+      </article>
+
+      <article class="sgi-card preview-card">
+        <div class="card-heading"><div><div class="eyebrow">LIVE PREVIEW</div><h2>Discord activity</h2></div><span class="preview-tag">Preview</span></div>
+        <div class="discord-preview">
+          <div class="profile-row"><div class="profile-avatar">SGI</div><div><strong>Your Discord profile</strong><span class="online-line"><i></i> Online</span></div></div>
+          <div class="activity-card">
+            <div class="activity-heading"><span class="activity-app-icon"><i class="sgi-icon-discord"></i></span><div><strong id="previewApp">Your Discord application</strong><small id="previewType">Playing</small></div></div>
+            <div class="activity-body">
+              <div class="activity-copy"><strong id="previewGame">Waiting for game</strong><span id="previewState">No active idling session</span><small id="previewTimer">The session timer appears here</small></div>
+              <div class="game-art" id="gameArt"><span>SGI</span></div>
+            </div>
+            <div class="preview-footer"><span>Rich Presence</span><span>Live activity preview</span></div>
+          </div>
+        </div>
+        <p class="sgi-muted preview-caption">A visual preview only. Discord controls how your actual profile card appears.</p>
+      </article>
+    </section>
+
+    <section class="stats-grid" aria-label="Presence status">
+      <article class="sgi-card stat-card"><span class="stat-icon"><i class="sgi-icon-gamepad"></i></span><div><span class="stat-label">IDLE QUEUE</span><strong id="gameCount">—</strong><small class="sgi-muted">Games currently idling</small></div></article>
+      <article class="sgi-card stat-card"><span class="stat-icon"><i class="sgi-icon-discord"></i></span><div><span class="stat-label">DISCORD CLIENT</span><strong id="discordState">Checking</strong><small class="sgi-muted" id="discordHint">Desktop connection</small></div></article>
+      <article class="sgi-card stat-card"><span class="stat-icon"><i class="sgi-icon-radio"></i></span><div><span class="stat-label">PRESENCE SYNC</span><strong id="presenceState">Enabled</strong><small class="sgi-muted">Automatic status updates</small></div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="sgi-card queue-card">
+        <div class="card-heading"><div><div class="eyebrow">STEAM GAME IDLER</div><h2>Idling queue</h2></div><span class="sgi-badge" id="queueChip">0 GAMES</span></div>
+        <div id="gamesList" class="games-list"><div class="sgi-empty">No games are currently idling.</div></div>
+        <p class="sgi-muted footnote">This is SGI's idling queue, not a detection of games actively launched in the foreground.</p>
+      </article>
+
+      <article class="sgi-card controls-card">
+        <div class="card-heading"><div><div class="eyebrow">QUICK CONTROLS</div><h2>Presence settings</h2></div><i class="sgi-icon-sliders card-heading-icon"></i></div>
+        <label class="sgi-row control-row"><span><strong>Discord Rich Presence</strong><small class="sgi-muted">Automatically sync your idling session.</small></span><input type="checkbox" class="sgi-switch" id="enabledToggle" aria-label="Enable Discord Rich Presence"></label>
+        <label class="sgi-row control-row"><span><strong>Rotate games</strong><small class="sgi-muted">Cycle through queued games every 20 seconds.</small></span><input type="checkbox" class="sgi-switch" id="rotateToggle" aria-label="Rotate games"></label>
+        <label class="sgi-row control-row"><span><strong>Show game count</strong><small class="sgi-muted">Include the total number of idling games.</small></span><input type="checkbox" class="sgi-switch" id="countToggle" aria-label="Show game count"></label>
+        <div class="advanced-hint"><i class="sgi-icon-settings"></i><div><strong>Need more control?</strong><p class="sgi-muted">Open this plugin's <b>Settings</b> tab to configure activity type, custom text and compact status.</p></div></div>
+      </article>
+    </section>
+
+    <footer class="page-footer"><span>STEAM DISCORD PRESENCE <b>v1.0.0</b></span><span>Requires SGI 6.7.1+ · Discord desktop</span></footer>
+  </main>
+  <script src="page.js"></script>
+</body>
+</html>
