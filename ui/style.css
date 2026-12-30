@@ -1,0 +1,67 @@
+/* Layout only. Colours, typography, controls and theme states come from SGI's /sgi.css. */
+.presence-page{max-width:1180px}
+.page-header,.heading-group,.hero-actions,.hero-meta,.card-heading,.profile-row,.activity-heading,.activity-body,.preview-footer,.stat-card,.advanced-hint,.page-footer{display:flex;align-items:center}
+.page-header{justify-content:space-between;gap:18px;margin-bottom:18px}
+.heading-group{gap:14px;min-width:0}
+.plugin-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:13px;background:var(--surface-secondary);color:var(--accent);font-size:22px;flex:none}
+.eyebrow,.stat-label{font-size:10px;letter-spacing:1.15px;text-transform:uppercase;color:var(--muted);font-weight:750}
+.header-description{margin:4px 0 0}
+#liveBadge{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.92fr);gap:14px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:270px;padding:24px}
+.hero-copy h2{font-size:clamp(24px,3vw,34px);line-height:1.13;letter-spacing:-.7px;margin:10px 0 8px;overflow-wrap:anywhere}
+.hero-copy>p{max-width:480px;margin:0 0 20px}
+.hero-actions{gap:8px;flex-wrap:wrap}
+.hero-meta{gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:12px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.preview-card{padding:18px;min-width:0}
+.card-heading{justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-heading h2{font-size:17px;margin:3px 0 0}
+.preview-tag{font-size:10px;border:1px solid var(--border);border-radius:999px;padding:4px 8px;color:var(--muted)}
+.discord-preview{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-secondary)}
+.profile-row{gap:9px;margin-bottom:12px}
+.profile-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-foreground);font-size:10px;font-weight:850}
+.profile-row strong,.activity-heading strong{font-size:12px;display:block}
+.online-line{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.online-line i{width:6px;height:6px;display:inline-block;border-radius:50%;background:var(--success);margin-right:4px}
+.activity-card{border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--surface)}
+.activity-heading{gap:9px;margin-bottom:12px}
+.activity-app-icon{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface-tertiary);color:var(--accent);font-size:15px}
+.activity-heading small{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.activity-body{justify-content:space-between;gap:10px;min-height:61px}
+.activity-copy{min-width:0;overflow-wrap:anywhere}
+.activity-copy strong{font-size:12px;display:block}
+.activity-copy span,.activity-copy small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.game-art{width:104px;height:59px;flex:none;border-radius:6px;background:var(--surface-tertiary);background-size:cover;background-position:center;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}
+.preview-footer{justify-content:space-between;gap:8px;border-top:1px solid var(--separator);margin-top:12px;padding-top:9px;color:var(--muted);font-size:9px}
+.preview-caption{font-size:10px;margin:10px 2px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.stat-card{gap:12px;padding:15px;min-width:0}
+.stat-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--surface-secondary);color:var(--accent);font-size:16px}
+.stat-card>div{min-width:0}
+.stat-card strong{display:block;font-size:21px;line-height:1.2;margin:4px 0 2px;overflow-wrap:anywhere}
+.stat-card small{font-size:10px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:14px}
+.queue-card,.controls-card{padding:18px;min-width:0}
+.card-heading-icon{font-size:18px;color:var(--muted)}
+.games-list{display:grid;gap:8px}
+.game-row{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid var(--border);border-radius:9px;background:var(--surface-secondary);min-width:0}
+.game-thumb{width:70px;height:40px;border-radius:6px;background:var(--surface-tertiary);background-size:cover;background-position:center;flex:none}
+.game-info{min-width:0;flex:1}
+.game-info strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-info small{font-size:10px;color:var(--muted)}
+.game-state{font-size:9px;color:var(--success);white-space:nowrap;font-weight:750;letter-spacing:.5px}
+.footnote{font-size:10px;margin:12px 0 0;line-height:1.5}
+.control-row{gap:12px;padding:13px 0}
+.control-row>span{min-width:0}
+.control-row strong{font-size:12px;display:block}
+.control-row small{font-size:10px;display:block;margin-top:3px}
+.advanced-hint{align-items:flex-start;gap:10px;padding:12px;margin-top:14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-secondary)}
+.advanced-hint>i{font-size:17px;color:var(--accent);margin-top:1px}
+.advanced-hint strong{font-size:11px}
+.advanced-hint p{font-size:10px;margin:3px 0 0;line-height:1.5}
+.page-footer{justify-content:space-between;gap:10px;margin:18px 2px 0;color:var(--muted);font-size:10px;flex-wrap:wrap}
+.page-footer b{color:var(--foreground);font-weight:650;margin-left:4px}
+@media(max-width:850px){.hero-grid,.content-grid{grid-template-columns:1fr}.hero-copy{min-height:unset}.stats-grid{gap:8px}}
+@media(max-width:560px){.page-header{align-items:flex-start;flex-direction:column}.stats-grid{grid-template-columns:1fr}.stat-card{padding:12px}.hero-copy,.preview-card,.queue-card,.controls-card{padding:15px}.hero-meta{gap:10px}.game-art{width:88px;height:50px}}
