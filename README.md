@@ -15,4 +15,8 @@ Shows what you're currently idling in Steam Game Idler on your Discord profile.
 
 Add your Discord Application ID in the plugin settings, then enable **Discord Rich Presence**. Create your own application in the Discord Developer Portal and copy its Application ID from **General Information**.
 
-— Vinster
+### Permissions
+- `discord-status`: updates and clears your Discord Rich Presence.
+- `steam:Player`: reads your Steam player and idling session information.
+
+The plugin uses Steam game artwork from Steam's CDN for the Discord activity image.
