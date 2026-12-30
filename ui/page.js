@@ -46,9 +46,7 @@ function render(data) {
   const activeGame = data.activeGame || games[0]
   renderGames(games)
   sessionStartedAt = data.startedAt || null
-  $('previewApp').textContent = data.discordAppConfigured
-    ? (data.discordAppName || 'Could not load application name')
-    : 'Your Discord application'
+  $('previewApp').textContent = 'Discord application'
 
   $('enabledToggle').checked = Boolean(data.settings.enabled)
   $('rotateToggle').checked = Boolean(data.settings.rotateGames)
