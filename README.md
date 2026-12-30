@@ -9,10 +9,10 @@ Shows what you're currently idling in Steam Game Idler on your Discord profile.
 - Lets you customise the activity type and status text.
 
 ### What you need
-- Steam Game Idler 6.7.1 or newer.
+- Steam Game Idler 6.7.2 or newer.
 - Discord desktop app running on the same computer.
 - Steam signed in through Steam Game Idler.
 
-Enable **Discord Rich Presence** in the plugin settings and you're good to go.
+Add your Discord Application ID in the plugin settings, then enable **Discord Rich Presence**. Create your own application in the Discord Developer Portal and copy its Application ID from **General Information**.
 
 — Vinster
