@@ -65,6 +65,14 @@ function render(data) {
     $('gameArt').style.backgroundImage = ''
     $('gameArt').innerHTML = '<span>SGI</span>'
     setLive(false, 'DISABLED', 'warning')
+  } else if (!data.discordAppConfigured) {
+    $('heroTitle').textContent = 'Add your Discord Application ID'
+    $('heroSubtitle').textContent = 'Open plugin Settings and paste the Application ID from your Discord Developer Portal application.'
+    $('previewGame').textContent = 'Discord app not configured'
+    $('previewState').textContent = 'Add your Application ID in plugin Settings'
+    $('gameArt').style.backgroundImage = ''
+    $('gameArt').innerHTML = '<span>SETUP</span>'
+    setLive(false, 'SETUP REQUIRED', 'warning')
   } else if (data.paused) {
     $('heroTitle').textContent = 'Steam idling paused'
     $('heroSubtitle').textContent = 'Steam is active on another device. Discord will show the paused state.'
