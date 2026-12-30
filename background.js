@@ -4,7 +4,8 @@ const DEFAULTS = {
   showGameCount: true,
   activityType: 'playing',
   shortText: 'details',
-  customState: ''
+  customState: '',
+  discordApp: ''
 }
 
 let settings = { ...DEFAULTS }
@@ -68,6 +69,20 @@ async function updatePresence() {
     return
   }
 
+  let appId = ''
+  try {
+    appId = String(await sgi.settings.get('discordApp') ?? '').trim()
+  } catch (error) {
+    console.error('[Discord Presence] Could not read Discord Application ID:', error)
+  }
+
+  if (!appId) {
+    await clearPresence()
+    await sgi.ui.setStatus('Add your Discord Application ID in plugin settings')
+    return
+  }
+  settings.discordApp = appId
+
   const { ids, paused } = await getIdling()
   const uniqueIds = [...new Set(ids)].filter(Number.isFinite)
   const signature = `${uniqueIds.slice().sort((a, b) => a - b).join(',')}|${paused}`
@@ -87,6 +102,7 @@ async function updatePresence() {
 
   if (paused) {
     const status = {
+      appId,
       type: settings.activityType || 'playing',
       details: 'Steam idling paused',
       state: 'Steam is active on another device',
@@ -110,6 +126,7 @@ async function updatePresence() {
   const countText = `${uniqueIds.length} game${uniqueIds.length === 1 ? '' : 's'} idling`
   const state = cleanText(settings.customState) || (settings.showGameCount ? countText : 'Steam Game Idler session')
   const status = {
+    appId,
     type: settings.activityType || 'playing',
     details: cleanText(game.name),
     state,
@@ -145,6 +162,7 @@ sgi.ui.handle('get-presence-state', async () => {
   const activeIndex = settings.rotateGames && games.length ? rotationIndex % games.length : 0
   return {
     enabled: Boolean(settings.enabled),
+    discordAppConfigured: Boolean(String(settings.discordApp || '').trim()),
     paused,
     connected: discordConnected,
     games,
