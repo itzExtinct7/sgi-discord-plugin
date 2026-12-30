@@ -46,7 +46,7 @@ let applicationLookupPromise = null
 
 async function resolveApplicationName(appId) {
   const id = String(appId || '').trim()
-  if (!/^\\d{17,20}$/.test(id)) return ''
+  if (!/^\d{17,20}$/.test(id)) { $('previewApp').textContent = 'Invalid application ID'; return '' }
   if (id === applicationLookupId && applicationLookupName) return applicationLookupName
   if (id === applicationLookupId && applicationLookupPromise) return applicationLookupPromise
 
