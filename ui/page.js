@@ -40,13 +40,48 @@ function renderGames(games) {
     </div>`).join('')
 }
 
+let applicationLookupId = ''
+let applicationLookupName = ''
+let applicationLookupPromise = null
+
+async function resolveApplicationName(appId) {
+  const id = String(appId || '').trim()
+  if (!/^\\d{17,20}$/.test(id)) return ''
+  if (id === applicationLookupId && applicationLookupName) return applicationLookupName
+  if (id === applicationLookupId && applicationLookupPromise) return applicationLookupPromise
+
+  applicationLookupId = id
+  applicationLookupName = ''
+  applicationLookupPromise = (async () => {
+    try {
+      const response = await fetch(`https://discord.com/api/v10/oauth2/applications/${id}/rpc`)
+      if (!response.ok) throw new Error(`Discord returned HTTP ${response.status}`)
+      const application = await response.json()
+      if (applicationLookupId !== id) return ''
+      applicationLookupName = String(application?.name || '').trim()
+      $('previewApp').textContent = applicationLookupName || 'Discord application'
+      return applicationLookupName
+    } catch (error) {
+      console.warn('[Discord Presence] Application name lookup failed:', error)
+      if (applicationLookupId === id) $('previewApp').textContent = 'Discord application'
+      return ''
+    } finally {
+      if (applicationLookupId === id) applicationLookupPromise = null
+    }
+  })()
+  return applicationLookupPromise
+}
+
 function render(data) {
   state = data
   const games = data.games || []
   const activeGame = data.activeGame || games[0]
   renderGames(games)
   sessionStartedAt = data.startedAt || null
-  $('previewApp').textContent = data.discordAppName || (data.discordAppConfigured ? 'Discord application' : 'Your Discord application')
+  const configuredAppId = String(data.settings?.discordApp || '').trim()
+  $('previewApp').textContent = data.discordAppConfigured ? (applicationLookupName || 'Loading application…') : 'Your Discord application'
+  if (data.discordAppConfigured) resolveApplicationName(configuredAppId)
+  else { applicationLookupId = ''; applicationLookupName = ''; applicationLookupPromise = null }
 
   $('enabledToggle').checked = Boolean(data.settings.enabled)
   $('rotateToggle').checked = Boolean(data.settings.rotateGames)
