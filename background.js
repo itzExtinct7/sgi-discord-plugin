@@ -23,7 +23,7 @@ async function getDiscordApplicationName(appId) {
   if (discordAppNameCache.has(id)) return discordAppNameCache.get(id)
 
   try {
-    const response = await fetch(`https://discord.com/api/v10/applications/${id}/public`)
+    const response = await fetch(`https://discord.com/api/v10/applications/${id}/rpc`)
     if (!response.ok) throw new Error(`Discord returned HTTP ${response.status}`)
     const application = await response.json()
     const name = cleanText(application?.name, 100)
