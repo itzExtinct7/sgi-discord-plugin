@@ -4,18 +4,17 @@
   "version": "1.0.0",
   "author": "Vinster",
   "description": "Show your Steam Game Idler session on Discord with custom activity details, artwork and session timers.",
-  "icon": {
-    "image": "icon.svg"
-  },
+  "icon": { "image": "icon.svg" },
   "background": "background.js",
-  "pages": [
-    {
-      "id": "presence",
-      "title": "Discord Presence",
-      "file": "ui/index.html"
-    }
-  ],
+  "pages": [{ "id": "presence", "title": "Discord Presence", "file": "ui/index.html" }],
   "settings": [
+    {
+      "key": "discordApp",
+      "title": "Your Discord Application ID",
+      "description": "Create an application in the Discord Developer Portal and copy its Application ID from General Information.",
+      "type": "text",
+      "default": ""
+    },
     {
       "key": "enabled",
       "title": "Discord Rich Presence",
@@ -43,22 +42,10 @@
       "type": "select",
       "default": "playing",
       "options": [
-        {
-          "value": "playing",
-          "label": "Playing"
-        },
-        {
-          "value": "watching",
-          "label": "Watching"
-        },
-        {
-          "value": "listening",
-          "label": "Listening"
-        },
-        {
-          "value": "competing",
-          "label": "Competing"
-        }
+        { "value": "playing", "label": "Playing" },
+        { "value": "watching", "label": "Watching" },
+        { "value": "listening", "label": "Listening" },
+        { "value": "competing", "label": "Competing" }
       ]
     },
     {
@@ -67,18 +54,9 @@
       "type": "select",
       "default": "details",
       "options": [
-        {
-          "value": "name",
-          "label": "Application name"
-        },
-        {
-          "value": "details",
-          "label": "Current game"
-        },
-        {
-          "value": "state",
-          "label": "Session info"
-        }
+        { "value": "name", "label": "Application name" },
+        { "value": "details", "label": "Current game" },
+        { "value": "state", "label": "Session info" }
       ]
     },
     {
@@ -89,12 +67,8 @@
       "default": ""
     }
   ],
-  "permissions": [
-    "discord-status",
-    "steam:Player"
-  ],
-  "discordAppId": "1299624642964754464",
-  "minAppVersion": "6.7.1",
+  "permissions": ["discord-status", "steam:Player"],
+  "minAppVersion": "6.7.2",
   "scope": "account",
   "changes": "Initial public release."
 }
