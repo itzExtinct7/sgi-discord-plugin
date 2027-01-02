@@ -3,6 +3,8 @@ let state = null
 let refreshInterval = null
 let clockInterval = null
 let sessionStartedAt = null
+let refreshInFlight = false
+let refreshQueued = false
 
 function setLive(connected, text, tone = '') {
   const badge = $('liveBadge')
@@ -42,23 +44,24 @@ function renderGames(games) {
 
 function render(data) {
   state = data
-  const games = data.games || []
-  const activeGame = data.activeGame || games[0]
+  const settings = data.settings || {}
+  const games = Array.isArray(data.games) ? data.games : []
+  const activeGame = data.activeGame || games[0] || null
   renderGames(games)
   sessionStartedAt = data.startedAt || null
   $('previewApp').textContent = 'Discord application'
 
-  $('enabledToggle').checked = Boolean(data.settings.enabled)
-  $('rotateToggle').checked = Boolean(data.settings.rotateGames)
-  $('countToggle').checked = Boolean(data.settings.showGameCount)
-  $('presenceState').textContent = data.settings.enabled ? 'Enabled' : 'Disabled'
+  $('enabledToggle').checked = Boolean(settings.enabled)
+  $('rotateToggle').checked = Boolean(settings.rotateGames)
+  $('countToggle').checked = Boolean(settings.showGameCount)
+  $('presenceState').textContent = settings.enabled ? 'Enabled' : 'Disabled'
   $('discordState').textContent = data.connected ? 'Connected' : 'Offline'
   $('discordHint').textContent = data.connected ? 'Presence is being sent' : 'Open Discord desktop'
   $('sessionTimer').textContent = formatElapsed(sessionStartedAt)
   $('previewTimer').textContent = formatElapsed(sessionStartedAt)
-  $('previewType').textContent = (data.settings.activityType || 'playing').replace(/^./, c => c.toUpperCase())
+  $('previewType').textContent = (settings.activityType || 'playing').replace(/^./, c => c.toUpperCase())
 
-  if (!data.settings.enabled) {
+  if (!settings.enabled) {
     $('heroTitle').textContent = 'Presence is disabled'
     $('heroSubtitle').textContent = 'Turn it back on to show your Steam idling session on Discord.'
     $('previewGame').textContent = 'Presence disabled'
@@ -74,6 +77,22 @@ function render(data) {
     $('gameArt').style.backgroundImage = ''
     $('gameArt').innerHTML = '<span>SETUP</span>'
     setLive(false, 'SETUP REQUIRED', 'warning')
+  } else if (data.discordAppConfigured && data.discordAppValid === false) {
+    $('heroTitle').textContent = 'Check your Discord Application ID'
+    $('heroSubtitle').textContent = data.error || 'The Application ID should be copied from your Discord Developer Portal application.'
+    $('previewGame').textContent = 'Invalid Application ID'
+    $('previewState').textContent = 'Update the ID in plugin Settings'
+    $('gameArt').style.backgroundImage = ''
+    $('gameArt').innerHTML = '<span>SETUP</span>'
+    setLive(false, 'INVALID APP ID', 'danger')
+  } else if (data.error) {
+    $('heroTitle').textContent = 'Unable to read Steam idling state'
+    $('heroSubtitle').textContent = data.error
+    $('previewGame').textContent = 'Steam state unavailable'
+    $('previewState').textContent = 'Check SGI and try refreshing'
+    $('gameArt').style.backgroundImage = ''
+    $('gameArt').innerHTML = '<span>ERROR</span>'
+    setLive(false, 'STEAM STATE ERROR', 'danger')
   } else if (data.paused) {
     $('heroTitle').textContent = 'Steam idling paused'
     $('heroSubtitle').textContent = 'Steam is active on another device. Discord will show the paused state.'
@@ -86,7 +105,7 @@ function render(data) {
     $('heroTitle').textContent = activeGame.name
     $('heroSubtitle').textContent = `${games.length} Steam game${games.length === 1 ? '' : 's'} currently idling. The displayed game updates automatically.`
     $('previewGame').textContent = activeGame.name
-    $('previewState').textContent = data.settings.customState || `${games.length} game${games.length === 1 ? '' : 's'} idling`
+    $('previewState').textContent = settings.customState || `${games.length} game${games.length === 1 ? '' : 's'} idling`
     $('gameArt').style.backgroundImage = `url('https://cdn.cloudflare.steamstatic.com/steam/apps/${Number(activeGame.appId)}/header.jpg')`
     $('gameArt').innerHTML = ''
     setLive(data.connected, data.connected ? 'LIVE ON DISCORD' : 'WAITING FOR DISCORD', data.connected ? 'success' : 'warning')
@@ -97,19 +116,29 @@ function render(data) {
     $('previewState').textContent = 'No active idling session'
     $('gameArt').style.backgroundImage = ''
     $('gameArt').innerHTML = '<span>SGI</span>'
-    $('previewButtons').textContent = 'Discord desktop required'
     setLive(false, 'READY · NO ACTIVE SESSION', 'warning')
   }
 }
 
 async function refresh() {
+  if (refreshInFlight) {
+    refreshQueued = true
+    return
+  }
+
+  refreshInFlight = true
   try {
-    const data = await sgi.background.call('get-presence-state')
-    render(data)
+    do {
+      refreshQueued = false
+      const data = await sgi.background.call('get-presence-state')
+      render(data)
+    } while (refreshQueued)
   } catch (error) {
     $('heroTitle').textContent = 'Could not load plugin state'
-    $('heroSubtitle').textContent = error.message || 'Try restarting the plugin.'
+    $('heroSubtitle').textContent = error?.message || 'Try restarting the plugin.'
     setLive(false, 'PLUGIN ERROR', 'danger')
+  } finally {
+    refreshInFlight = false
   }
 }
 
@@ -162,3 +191,10 @@ clockInterval = setInterval(() => {
     $('previewTimer').textContent = formatElapsed(sessionStartedAt)
   }
 }, 1000)
+
+window.addEventListener('pagehide', () => {
+  if (refreshInterval) clearInterval(refreshInterval)
+  if (clockInterval) clearInterval(clockInterval)
+  refreshInterval = null
+  clockInterval = null
+})

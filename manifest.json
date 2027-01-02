@@ -1,12 +1,20 @@
 {
   "id": "steam-discord-presence",
   "name": "Steam Discord Presence",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Vinster Dourado",
   "description": "Show your Steam Game Idler session on Discord with custom activity details, artwork and session timers.",
-  "icon": { "image": "icon.svg" },
+  "icon": {
+    "image": "icon.svg"
+  },
   "background": "background.js",
-  "pages": [{ "id": "presence", "title": "Discord Presence", "file": "ui/index.html" }],
+  "pages": [
+    {
+      "id": "presence",
+      "title": "Discord Presence",
+      "file": "ui/index.html"
+    }
+  ],
   "settings": [
     {
       "key": "discordApp",
@@ -42,10 +50,22 @@
       "type": "select",
       "default": "playing",
       "options": [
-        { "value": "playing", "label": "Playing" },
-        { "value": "watching", "label": "Watching" },
-        { "value": "listening", "label": "Listening" },
-        { "value": "competing", "label": "Competing" }
+        {
+          "value": "playing",
+          "label": "Playing"
+        },
+        {
+          "value": "watching",
+          "label": "Watching"
+        },
+        {
+          "value": "listening",
+          "label": "Listening"
+        },
+        {
+          "value": "competing",
+          "label": "Competing"
+        }
       ]
     },
     {
@@ -54,9 +74,18 @@
       "type": "select",
       "default": "details",
       "options": [
-        { "value": "name", "label": "Application name" },
-        { "value": "details", "label": "Current game" },
-        { "value": "state", "label": "Session info" }
+        {
+          "value": "name",
+          "label": "Application name"
+        },
+        {
+          "value": "details",
+          "label": "Current game"
+        },
+        {
+          "value": "state",
+          "label": "Session info"
+        }
       ]
     },
     {
@@ -67,8 +96,11 @@
       "default": ""
     }
   ],
-  "permissions": ["discord-status", "steam:Player"],
+  "permissions": [
+    "discord-status",
+    "steam:Player"
+  ],
   "minAppVersion": "6.7.2",
   "scope": "account",
-  "changes": "Initial public release."
+  "changes": "Fixed empty-queue UI error; added Application ID validation, safer background updates, clearer diagnostics and shutdown cleanup."
 }
